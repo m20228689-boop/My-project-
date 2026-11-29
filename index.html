@@ -1,188 +1,208 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="corporate">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منصة العيادات الذكية | SaaS</title>
+  <title>عيادتي | منصة إدارة العيادات والمواعيد</title>
   <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.5.2/flowbite.min.css" rel="stylesheet" />
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.3/dist/cdn.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     body {
-      font-family: 'Tajawal', sans-serif;
-      background: radial-gradient(circle at top right, #eef2ff 0%, #f8fafc 45%, #f1f5f9 100%);
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background-color: #f6f8fc;
+      background-image:
+        radial-gradient(at 10% 10%, rgba(79, 70, 229, 0.07) 0px, transparent 50%),
+        radial-gradient(at 90% 20%, rgba(13, 148, 136, 0.07) 0px, transparent 50%);
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col text-slate-800 antialiased">
+<body class="min-h-screen flex flex-col text-slate-800 antialiased" x-data="onboardingApp()">
 
-  <header class="navbar bg-white/85 backdrop-blur-md border-b border-slate-200/70 sticky top-0 z-30 px-4 lg:px-10">
-    <div class="navbar-start gap-3">
-      <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-sm">
-        <i data-lucide="activity" class="w-5 h-5"></i>
-      </div>
-      <div>
-        <span class="font-extrabold text-base lg:text-lg text-slate-900 block leading-none">عيادتي SaaS</span>
-        <span class="text-[11px] text-slate-500 font-medium">منصة إدارة العيادات والمواعيد</span>
-      </div>
-    </div>
-    <div class="navbar-end">
-      <a href="admin.html" class="btn btn-sm md:btn-md bg-slate-900 hover:bg-slate-800 text-white border-0 rounded-xl gap-2">
-        <i data-lucide="shield-check" class="w-4 h-4"></i>
+  <!-- شريط علوي نظيف -->
+  <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-xl border-b border-slate-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-teal-600 text-white flex items-center justify-center shadow-sm">
+          <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-base sm:text-lg text-slate-900 tracking-tight">عيادتي</span>
+          <span class="badge badge-sm bg-indigo-50 text-indigo-700 border-indigo-200/80 font-semibold">SaaS</span>
+        </div>
+      </a>
+
+      <a href="admin.html" class="btn btn-sm h-9 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white border-0 gap-2 font-semibold">
+        <i data-lucide="shield" class="w-3.5 h-3.5"></i>
         <span>المدير العام</span>
       </a>
     </div>
   </header>
 
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-10 lg:py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+    <!-- الجانب التعريفي -->
     <div class="lg:col-span-6 space-y-6">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-200/70 text-indigo-700 text-xs font-bold">
-        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-        <span>هوية مستقلة وتجربة متكاملة لكل عيادة</span>
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/80 shadow-2xs text-xs font-semibold text-slate-700">
+        <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+        <span>منصة سحابية متكاملة للعيادات الحديثة</span>
       </div>
 
-      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-[1.2]">
-        نظام مواعيد احترافي يعكس <span class="text-indigo-600">فخامة عيادتك</span>
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-bold text-slate-900 leading-[1.22] tracking-tight">
+        تجربة تنظيم مواعيد راقية بهوية <span class="bg-gradient-to-l from-indigo-600 to-teal-600 bg-clip-text text-transparent">خاصة بكل عيادة</span>
       </h1>
 
-      <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-        امنح كل عيادة لوحة تحكم منظمة، شاشة للطبيب، وبوابة حجز مستقلة للمرضى؛ مع شعارها المرفوع وألوانها المتناسقة الخاصة بها.
+      <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-xl">
+        أنشئ مساحة عمل مستقلة لعيادتك مع شعارك الخاص وألوانك المتناسقة، وافصل بين مكتب الاستقبال، شاشة الطبيب، وبوابة حجز المرضى برابط مستقل.
       </p>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
-        <div class="bg-white/90 p-4 rounded-2xl border border-slate-200/70 flex items-start gap-3 shadow-xs">
-          <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-            <i data-lucide="palette" class="w-4 h-4"></i>
+      <!-- خطوات النظام باستخدام مكون Steps من DaisyUI -->
+      <div class="bg-white/90 border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-2xs">
+        <ul class="steps steps-horizontal w-full text-xs font-semibold">
+          <li class="step step-primary">هوية العيادة</li>
+          <li class="step step-primary">إدارة الطابور</li>
+          <li class="step step-primary">حجز المرضى</li>
+        </ul>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/75 shadow-2xs flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+            <i data-lucide="image" class="w-4 h-4"></i>
           </div>
           <div>
-            <h3 class="font-bold text-sm text-slate-900">ألوان وشعار خاص</h3>
-            <p class="text-xs text-slate-500 mt-0.5">رفع صورة الشعار واختيار لوحة ألوان متناسقة.</p>
+            <h2 class="text-sm font-bold text-slate-900">شعار وألوان متناسقة</h2>
+            <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">ارفع شعار عيادتك واختر لوناً يميز لوحتها ومرضاها.</p>
           </div>
         </div>
 
-        <div class="bg-white/90 p-4 rounded-2xl border border-slate-200/70 flex items-start gap-3 shadow-xs">
-          <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
-            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/75 shadow-2xs flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
+            <i data-lucide="calendar-check" class="w-4 h-4"></i>
           </div>
           <div>
-            <h3 class="font-bold text-sm text-slate-900">فصل واضح للواجهات</h3>
-            <p class="text-xs text-slate-500 mt-0.5">واجهة للمرضى، أخرى للاستقبال، وشاشة للطبيب.</p>
+            <h2 class="text-sm font-bold text-slate-900">فصل واضح للواجهات</h2>
+            <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">صفحة مستقلة للمرضى ولوحات مريحة للاستقبال والطبيب.</p>
           </div>
         </div>
       </div>
     </div>
 
+    <!-- بطاقة التسجيل الذاتي -->
     <div class="lg:col-span-6">
-      <div class="card bg-white border border-slate-200/80 shadow-xl rounded-3xl">
-        <div class="card-body p-6 sm:p-8 space-y-5">
-          <div class="border-b border-slate-100 pb-4">
-            <h2 class="text-xl font-extrabold text-slate-900">تسجيل عيادة جديدة</h2>
-            <p class="text-xs text-slate-500 mt-1">أنشئ مساحة عمل مستقلة لعيادتك الآن</p>
+      <div class="bg-white rounded-3xl border border-slate-200/80 shadow-lg shadow-slate-200/40 p-6 sm:p-8 space-y-6">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">إنشاء حساب عيادة</h2>
+            <p class="text-xs text-slate-500 mt-0.5">ابدأ خلال ثوانٍ بتخصيص هوية عيادتك</p>
+          </div>
+          <span class="badge bg-slate-100 text-slate-600 border-0 font-semibold text-xs">تسجيل ذاتي</span>
+        </div>
+
+        <form @submit.prevent="createClinic()" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">اسم العيادة</label>
+            <input type="text" x-model="name" required placeholder="مثال: عيادة الواحة الطبية"
+              class="input input-bordered w-full h-11 rounded-xl bg-slate-50/70 focus:bg-white text-sm" />
           </div>
 
-          <form onsubmit="handleClinicRegister(event)" class="space-y-4">
-            <div class="form-control">
-              <label class="label py-1">
-                <span class="label-text font-bold text-xs text-slate-700">اسم العيادة</span>
-              </label>
-              <input type="text" id="clinicName" required placeholder="مثال: عيادة الأمل الطبية"
-                class="input input-bordered rounded-xl bg-slate-50 focus:bg-white text-sm" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">صورة الشعار</label>
+              <input type="file" accept="image/*" @change="onLogoChange($event)"
+                class="file-input file-input-bordered file-input-sm h-11 w-full rounded-xl bg-slate-50/70 text-xs" />
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="form-control">
-                <label class="label py-1">
-                  <span class="label-text font-bold text-xs text-slate-700">صورة شعار العيادة</span>
-                </label>
-                <input type="file" id="logoFile" accept="image/*" onchange="previewLogo(event)"
-                  class="file-input file-input-bordered file-input-sm h-11 rounded-xl bg-slate-50 w-full text-xs" />
-              </div>
-
-              <div class="form-control">
-                <label class="label py-1">
-                  <span class="label-text font-bold text-xs text-slate-700">اللون الأساسي للعيادة</span>
-                </label>
-                <div class="flex items-center gap-2 h-11 px-3 rounded-xl border border-slate-300 bg-slate-50">
-                  <input type="color" id="primaryColor" value="#4f46e5" class="w-7 h-7 rounded cursor-pointer border-0 bg-transparent" />
-                  <span class="text-xs text-slate-600 font-medium">اختر لون الهوية</span>
-                </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">لون الهوية الأساسي</label>
+              <div class="flex items-center justify-between h-11 px-3 rounded-xl border border-slate-300 bg-slate-50/70">
+                <span class="text-xs font-mono text-slate-600" x-text="color"></span>
+                <input type="color" x-model="color" class="w-7 h-7 rounded-md cursor-pointer border-0 bg-transparent" />
               </div>
             </div>
+          </div>
 
-            <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-dashed border-slate-300">
-              <div id="logoPreviewBox" class="w-12 h-12 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg overflow-hidden shrink-0">
-                <span id="logoFallback">ع</span>
-                <img id="logoImgPreview" src="" alt="شعار العيادة" class="w-full h-full object-cover hidden" />
+          <!-- شرائح ألوان جاهزة متناسقة -->
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <span class="text-[11px] font-semibold text-slate-500">ألوان مقترحة:</span>
+            <div class="flex items-center gap-2">
+              <button type="button" @click="color='#4f46e5'" class="w-6 h-6 rounded-full bg-indigo-600 ring-2 ring-offset-1 ring-transparent hover:ring-indigo-300 transition"></button>
+              <button type="button" @click="color='#0d9488'" class="w-6 h-6 rounded-full bg-teal-600 ring-2 ring-offset-1 ring-transparent hover:ring-teal-300 transition"></button>
+              <button type="button" @click="color='#0284c7'" class="w-6 h-6 rounded-full bg-sky-600 ring-2 ring-offset-1 ring-transparent hover:ring-sky-300 transition"></button>
+              <button type="button" @click="color='#7c3aed'" class="w-6 h-6 rounded-full bg-violet-600 ring-2 ring-offset-1 ring-transparent hover:ring-violet-300 transition"></button>
+              <button type="button" @click="color='#e11d48'" class="w-6 h-6 rounded-full bg-rose-600 ring-2 ring-offset-1 ring-transparent hover:ring-rose-300 transition"></button>
+            </div>
+          </div>
+
+          <!-- معاينة حية متناسقة -->
+          <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-xl text-white flex items-center justify-center font-bold text-base overflow-hidden shrink-0 shadow-2xs"
+                   :style="`background:${color}`">
+                <template x-if="logo">
+                  <img :src="logo" alt="الشعار" class="w-full h-full object-cover" />
+                </template>
+                <template x-if="!logo">
+                  <span x-text="(name.trim()[0] || 'ع')"></span>
+                </template>
               </div>
               <div class="min-w-0">
-                <p id="previewTitle" class="text-sm font-bold text-slate-800 truncate">معاينة هوية العيادة</p>
-                <p class="text-[11px] text-slate-500">يظهر الشعار واللون المحدد في لوحة العيادة وصفحة المرضى</p>
+                <p class="text-sm font-bold text-slate-900 truncate" x-text="name.trim() || 'اسم العيادة'"></p>
+                <p class="text-[11px] text-slate-500">معاينة الهوية في لوحة العيادة وصفحة الحجز</p>
               </div>
             </div>
+            <span class="badge badge-sm bg-white text-slate-600 border-slate-200 font-semibold shrink-0">معاينة</span>
+          </div>
 
-            <button type="submit" class="btn bg-indigo-600 hover:bg-indigo-700 text-white border-0 w-full rounded-xl font-bold text-sm h-12 shadow-md">
-              <span>إنشاء العيادة والانتقال للوحة التحكم</span>
-              <i data-lucide="arrow-left" class="w-4 h-4"></i>
-            </button>
-          </form>
-        </div>
+          <button type="submit" class="btn w-full h-12 rounded-xl border-0 text-white font-bold text-sm shadow-sm transition"
+                  :style="`background:${color}`">
+            <span>إنشاء العيادة والانتقال للوحتها</span>
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </button>
+        </form>
       </div>
     </div>
+
   </main>
 
+  <footer class="border-t border-slate-200/70 bg-white/60 py-4 text-center text-xs text-slate-500">
+    عيادتي SaaS — نظام إدارة العيادات والمواعيد
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.5.2/flowbite.min.js"></script>
   <script>
     lucide.createIcons();
-    let uploadedLogoDataUrl = '';
-
-    document.getElementById('clinicName').addEventListener('input', (e) => {
-      const val = e.target.value.trim();
-      document.getElementById('previewTitle').innerText = val || 'معاينة هوية العيادة';
-      if (!uploadedLogoDataUrl) {
-        document.getElementById('logoFallback').innerText = val ? val.charAt(0) : 'ع';
-      }
-    });
-
-    document.getElementById('primaryColor').addEventListener('input', (e) => {
-      if (!uploadedLogoDataUrl) {
-        document.getElementById('logoPreviewBox').style.backgroundColor = e.target.value;
-      }
-    });
-
-    function previewLogo(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        uploadedLogoDataUrl = e.target.result;
-        const img = document.getElementById('logoImgPreview');
-        img.src = uploadedLogoDataUrl;
-        img.classList.remove('hidden');
-        document.getElementById('logoFallback').classList.add('hidden');
+    function onboardingApp() {
+      return {
+        name: '',
+        color: '#4f46e5',
+        logo: '',
+        onLogoChange(e) {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = ev => { this.logo = ev.target.result; };
+          reader.readAsDataURL(file);
+        },
+        createClinic() {
+          const id = 'c_' + Date.now().toString(36);
+          const list = JSON.parse(localStorage.getItem('saas_clinics_v2') || '[]');
+          list.push({
+            id,
+            name: this.name.trim(),
+            color: this.color,
+            logo: this.logo || '',
+            active: true,
+            createdAt: new Date().toISOString().slice(0, 10)
+          });
+          localStorage.setItem('saas_clinics_v2', JSON.stringify(list));
+          window.location.href = `clinic.html?id=${encodeURIComponent(id)}`;
+        }
       };
-      reader.readAsDataURL(file);
-    }
-
-    function handleClinicRegister(e) {
-      e.preventDefault();
-      const name = document.getElementById('clinicName').value.trim();
-      const color = document.getElementById('primaryColor').value;
-      const id = 'c_' + Date.now().toString(36);
-
-      const newClinic = {
-        id,
-        name,
-        color,
-        logo: uploadedLogoDataUrl || '',
-        active: true,
-        createdAt: new Date().toISOString().slice(0, 10)
-      };
-
-      const clinics = JSON.parse(localStorage.getItem('saas_clinics_v2') || '[]');
-      clinics.push(newClinic);
-      localStorage.setItem('saas_clinics_v2', JSON.stringify(clinics));
-
-      window.location.href = `clinic.html?id=${encodeURIComponent(id)}`;
     }
   </script>
 </body>
