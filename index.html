@@ -14,6 +14,51 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     body { font-family: 'IBM Plex Sans Arabic', sans-serif; }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .anim-enter {
+      animation: cardEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .anim-float {
+      animation: floatSoft 3.6s ease-in-out infinite;
+    }
+
+    .interactive-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .interactive-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .swatch-btn {
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .swatch-btn:hover {
+      transform: scale(1.15);
+    }
+
+    .swatch-btn:active {
+      transform: scale(0.95);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-enter, .anim-float, .interactive-card, .swatch-btn {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased">
@@ -21,8 +66,8 @@
   <!-- شريط علوي -->
   <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-teal-500 text-white flex items-center justify-center shadow-sm">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-teal-500 text-white flex items-center justify-center shadow-sm transition-transform duration-200 group-hover:scale-105">
           <i data-lucide="heart-pulse" class="w-5 h-5"></i>
         </div>
         <div class="flex items-center gap-2">
@@ -32,12 +77,12 @@
       </a>
 
       <div class="flex items-center gap-2.5">
-        <button type="button" onclick="toggleTheme()" class="btn btn-sm h-9 w-9 p-0 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-0" title="تبديل الوضع الليلي">
+        <button type="button" onclick="toggleTheme()" class="btn btn-sm h-9 w-9 p-0 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-0 transition-transform active:scale-95" title="تبديل الوضع الليلي">
           <i data-lucide="moon" id="moonIcon" class="w-4 h-4"></i>
           <i data-lucide="sun" id="sunIcon" class="w-4 h-4 hidden"></i>
         </button>
 
-        <a href="admin.html" class="btn btn-sm h-9 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white border-0 gap-2 font-semibold">
+        <a href="admin.html" class="btn btn-sm h-9 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white border-0 gap-2 font-semibold transition-transform active:scale-95">
           <i data-lucide="shield" class="w-3.5 h-3.5"></i>
           <span>المدير العام</span>
         </a>
@@ -49,9 +94,9 @@
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 lg:py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
 
     <!-- الجانب التعريفي -->
-    <div class="lg:col-span-6 space-y-6">
+    <div class="lg:col-span-6 space-y-6 anim-enter">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 shadow-2xs">
-        <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+        <span class="w-2 h-2 rounded-full bg-teal-500 animate-ping"></span>
         <span>منصة سحابية متكاملة مع وضع داكن وفاتح</span>
       </div>
 
@@ -63,7 +108,7 @@
         أنشئ مساحة عمل مستقلة لعيادتك مع شعارك الخاص وألوانك المتناسقة، وافصل بين مكتب الاستقبال، شاشة الطبيب، وبوابة حجز المرضى برابط مستقل.
       </p>
 
-      <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-2xs">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-2xs interactive-card">
         <ul class="steps steps-horizontal w-full text-xs font-semibold">
           <li class="step step-primary">هوية العيادة</li>
           <li class="step step-primary">إدارة الطابور</li>
@@ -72,8 +117,8 @@
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 flex items-start gap-3">
-          <div class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 flex items-start gap-3 interactive-card">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
             <i data-lucide="image" class="w-4 h-4"></i>
           </div>
           <div>
@@ -82,8 +127,8 @@
           </div>
         </div>
 
-        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 flex items-start gap-3">
-          <div class="w-9 h-9 rounded-xl bg-teal-50 dark:bg-teal-950 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0">
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 flex items-start gap-3 interactive-card">
+          <div class="w-10 h-10 rounded-xl bg-teal-50 dark:bg-teal-950 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0">
             <i data-lucide="calendar-check" class="w-4 h-4"></i>
           </div>
           <div>
@@ -95,8 +140,8 @@
     </div>
 
     <!-- بطاقة التسجيل الذاتي -->
-    <div class="lg:col-span-6">
-      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-lg p-6 sm:p-8 space-y-5">
+    <div class="lg:col-span-6 anim-enter">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-lg p-6 sm:p-8 space-y-5 interactive-card">
         <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
           <div>
             <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">إنشاء حساب عيادة</h2>
@@ -105,11 +150,24 @@
           <span class="badge bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-0 font-semibold text-xs">تسجيل ذاتي</span>
         </div>
 
+        <!-- معاينة شعار كبيرة وواضحة -->
+        <div class="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 transition-colors">
+          <div id="previewAvatar" class="w-20 h-20 rounded-2xl text-white flex items-center justify-center font-bold text-3xl overflow-hidden shrink-0 shadow-md anim-float" style="background:#4f46e5">
+            <span id="previewLetter">ع</span>
+            <img id="previewImg" src="" alt="الشعار" class="w-full h-full object-cover hidden" />
+          </div>
+          <div class="min-w-0 flex-1">
+            <span class="badge badge-xs bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-300 border-slate-200 dark:border-slate-700 font-semibold mb-1">معاينة الشعار والهوية</span>
+            <p id="previewName" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white truncate">اسم العيادة</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">يظهر الشعار واللون في لوحة العيادة وصفحة حجز المرضى</p>
+          </div>
+        </div>
+
         <form onsubmit="createClinic(event)" class="space-y-4">
           <div>
             <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">اسم العيادة</label>
             <input type="text" id="regName" required placeholder="مثال: عيادة الواحة الطبية"
-              class="input input-bordered w-full h-11 rounded-xl bg-slate-50 dark:bg-slate-800/80 dark:border-slate-700 dark:text-white text-sm" />
+              class="input input-bordered w-full h-11 rounded-xl bg-slate-50 dark:bg-slate-800/80 dark:border-slate-700 dark:text-white text-sm transition-all focus:scale-[1.01]" />
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -131,33 +189,18 @@
           <!-- ألوان مقترحة -->
           <div class="flex items-center justify-between gap-2 pt-1">
             <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">ألوان مقترحة:</span>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="setPresetColor('#4f46e5')" class="w-6 h-6 rounded-full bg-indigo-600"></button>
-              <button type="button" onclick="setPresetColor('#0d9488')" class="w-6 h-6 rounded-full bg-teal-600"></button>
-              <button type="button" onclick="setPresetColor('#0284c7')" class="w-6 h-6 rounded-full bg-sky-600"></button>
-              <button type="button" onclick="setPresetColor('#7c3aed')" class="w-6 h-6 rounded-full bg-violet-600"></button>
-              <button type="button" onclick="setPresetColor('#e11d48')" class="w-6 h-6 rounded-full bg-rose-600"></button>
+            <div class="flex items-center gap-2.5">
+              <button type="button" onclick="setPresetColor('#4f46e5')" class="w-6 h-6 rounded-full bg-indigo-600 swatch-btn"></button>
+              <button type="button" onclick="setPresetColor('#0d9488')" class="w-6 h-6 rounded-full bg-teal-600 swatch-btn"></button>
+              <button type="button" onclick="setPresetColor('#0284c7')" class="w-6 h-6 rounded-full bg-sky-600 swatch-btn"></button>
+              <button type="button" onclick="setPresetColor('#7c3aed')" class="w-6 h-6 rounded-full bg-violet-600 swatch-btn"></button>
+              <button type="button" onclick="setPresetColor('#e11d48')" class="w-6 h-6 rounded-full bg-rose-600 swatch-btn"></button>
             </div>
           </div>
 
-          <!-- معاينة حية -->
-          <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
-            <div class="flex items-center gap-3 min-w-0">
-              <div id="previewAvatar" class="w-11 h-11 rounded-xl text-white flex items-center justify-center font-bold text-base overflow-hidden shrink-0" style="background:#4f46e5">
-                <span id="previewLetter">ع</span>
-                <img id="previewImg" src="" alt="الشعار" class="w-full h-full object-cover hidden" />
-              </div>
-              <div class="min-w-0">
-                <p id="previewName" class="text-sm font-bold text-slate-900 dark:text-white truncate">اسم العيادة</p>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400">معاينة الهوية في لوحة العيادة وصفحة الحجز</p>
-              </div>
-            </div>
-            <span class="badge badge-sm bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 font-semibold shrink-0">معاينة</span>
-          </div>
-
-          <button type="submit" id="submitBtn" class="btn w-full h-12 rounded-xl border-0 text-white font-bold text-sm shadow-sm transition" style="background:#4f46e5">
+          <button type="submit" id="submitBtn" class="btn w-full h-12 rounded-xl border-0 text-white font-bold text-sm shadow-sm transition-all hover:brightness-105 active:scale-[0.99]" style="background:#4f46e5">
             <span>إنشاء العيادة والانتقال للوحتها</span>
-            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <i data-lucide="arrow-left" class="w-4 h-4 transition-transform group-hover:-translate-x-1"></i>
           </button>
         </form>
       </div>
